@@ -1,0 +1,10 @@
+# alte WordPress-Adressen -> neue Seiten
+/mein-angebot/*      /ernaehrungsberatung/   301
+/referenzen/*        /unternehmen/           301
+/2022/*              /                       301
+/category/*          /                       301
+/wp-admin/*          /                       301
+/wp-login.php        /                       301
+/sitemap_index.xml   /sitemap.xml            301
+/page-sitemap.xml    /sitemap.xml            301
+/post-sitemap.xml    /sitemap.xml            301

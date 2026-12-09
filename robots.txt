@@ -1,0 +1,26 @@
+# Suchmaschinen & KI-Suchen erlaubt (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot ...)
+User-agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /danke-
+
+# KI-Trainings-Crawler gesperrt
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+User-agent: Amazonbot
+User-agent: Timpibot
+User-agent: PanguBot
+Disallow: /
+
+Sitemap: https://prinz-healthcoach.com/sitemap.xml
