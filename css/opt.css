@@ -1,0 +1,33 @@
+/* Feinschliff Lesbarkeit & Mobil (Dez. 2026) */
+h1,h2,h3{-webkit-hyphens:manual;hyphens:manual}
+h1.h1k .eyebrow{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.5;margin:0 0 20px}
+.review .who{font-size:13px}
+a.card[href*="maps"]>b{white-space:nowrap}
+@media(max-width:700px){
+ h1{font-size:clamp(36px,10vw,44px)}
+ footer li{margin:0 0 2px}
+ footer li a{display:inline-block;padding:7px 0}
+ .lead{font-size:17px}
+}
+/* Google-Bewertungen Band */
+.gband{padding:40px 0;background:var(--sage)}
+.gband-in{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.gband-score{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink)}
+.gband-num{font-family:'DM Serif Display',serif;font-size:46px;line-height:1;color:var(--deep)}
+.gband-stars{color:var(--gold);font-size:20px;letter-spacing:2px;display:block}
+.gband-score b{display:block;font-size:17px}
+.gband-score small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.gband-btns{display:flex;flex-wrap:wrap;gap:10px}
+/* Leistungen im Überblick */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.svc-grid a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.svc-grid a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.svc-grid b{font-size:16px}
+.svc-grid span{font-size:14px;color:var(--muted);line-height:1.45}
+/* Mobiler Anfrage-Button */
+.mcta{display:none}
+@media(max-width:700px){
+ .mcta{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:40;align-items:center;gap:8px;background:var(--deep);color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(30,38,33,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+ .mcta.on{opacity:1;transform:none;pointer-events:auto}
+ footer{padding-bottom:84px}
+}
