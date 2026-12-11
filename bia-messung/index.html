@@ -357,7 +357,7 @@ const products=[
  meta:['Per Post oder als PDF','Ohne Ablaufdatum','Übertragbar']}];
 const NIL={innerHTML:'',textContent:'',checked:false,style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelector(){return null},querySelectorAll(){return[]}};
 const $=s=>document.querySelector(s)||NIL, esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const rv=r=>`<a class="review" href="https://www.google.com/search?q=Fabian+Prinz+MSc+Ern%C3%A4hrungsberatung+Rezensionen" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="stars">★★★★★</span><span class="tag">${r.tag}</span></div><q>${esc(r.text)}</q><span class="who">— ${r.name} · Google ↗</span></a>`;
+const rv=r=>`<a class="review" href="https://www.google.com/maps?cid=16580858566276203235" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="stars">★★★★★</span><span class="tag">${r.tag}</span></div><q>${esc(r.text)}</q><span class="who">— ${r.name} · Google ↗</span></a>`;
 $('#reviewsHome').innerHTML=reviews.map(rv).join('');
 $('#reviewsB2B').innerHTML=[...reviewsB2B,...reviews.filter(r=>r.b2b)].map(rv).join('');
 $('#reviewsB2C').innerHTML=reviews.slice(1).map(rv).join('');
