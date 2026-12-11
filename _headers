@@ -13,6 +13,3 @@
   X-Robots-Tag: noindex, nofollow
 /downloads/*
   X-Robots-Tag: noindex, nofollow
-/gbp-upload/*
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex, nofollow
