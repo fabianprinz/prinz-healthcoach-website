@@ -155,6 +155,8 @@ nav .logo img{height:64px;width:auto}
 .seg{display:flex;flex-wrap:wrap;gap:10px}
 .seg label{flex:1 1 200px;flex-direction:row;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;cursor:pointer}
 .seg label.on{border:2px solid var(--accent)}
+.goal{display:none;flex-direction:column;gap:8px}.goal.show{display:flex}.goal .gl{font-weight:600}.goal .chips{display:flex;flex-wrap:wrap;gap:8px}.goal .chips label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14px;cursor:pointer}.goal .chips label.on{border:2px solid var(--accent);background:var(--sage)}.goal .chips input{position:absolute;opacity:0;width:0;height:0}
+.hint{font-size:13px;color:var(--muted);font-weight:400;margin-top:-6px}
 footer{background:var(--ink);color:#C9CCBF;padding:56px 0 30px;font-size:14px}
 footer a{color:#E6E8DF;text-decoration:none}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
@@ -226,8 +228,10 @@ details.faq .a{padding:0 0 20px;color:var(--body);line-height:1.6;font-size:15.5
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
 <label>Name*<input name="name" autocomplete="name" required=""></label><label>Unternehmen (optional)<input name="unternehmen" autocomplete="organization"></label><label>E-Mail*<input name="email" type="email" autocomplete="email" required=""></label><label>Telefon*<input name="telefon" type="tel" autocomplete="tel" required=""></label></div>
 <label>Ich interessiere mich für*<select id="interest" name="interesse"><option>Betriebliche Gesundheitsförderung (BIA-Tag, Vortrag, Workshop)</option><option>Ernährungsberatung &amp; Messungen</option><option>12-Wochen-Gesundheitscoaching (Kennenlerngespräch)</option><option>Shop &amp; Gutscheine</option><option>Sonstiges</option></select></label>
+<div class="goal" id="goal"><span class="gl">Was ist dein wichtigstes Ziel?</span><div class="chips"><label><input type="radio" name="ziel" value="Abnehmen">Abnehmen</label><label><input type="radio" name="ziel" value="Gesünder essen im Alltag">Gesünder essen im Alltag</label><label><input type="radio" name="ziel" value="Mehr Energie">Mehr Energie</label><label><input type="radio" name="ziel" value="Verdauung &amp; Darm">Verdauung &amp; Darm</label><label><input type="radio" name="ziel" value="Blutwerte verbessern">Blutwerte verbessern</label><label><input type="radio" name="ziel" value="Sporternährung">Sporternährung</label><label><input type="radio" name="ziel" value="Etwas anderes">Etwas anderes</label></div></div>
 <label>Nachricht*<textarea name="nachricht" rows="5" required=""></textarea></label>
-<label style="flex-direction:row;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:400"><input type="checkbox" name="datenschutz" value="ja" required="" style="margin-top:3px"><span> Ich habe die <a href="datenschutz/">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung meiner Anfrage einverstanden.*</span></label>
+<p class="hint">Bitte hier noch keine Befunde oder Diagnosen schicken – die besprechen wir im Erstgespräch.</p>
+<label style="flex-direction:row;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:400"><input type="checkbox" name="datenschutz" value="ja" required="" style="margin-top:3px"><span> Ich willige ein, dass Fabian Prinz meine Angaben, einschließlich freiwillig gemachter Angaben zu meiner Gesundheit, zur Bearbeitung meiner Anfrage verarbeitet. Die Einwilligung kann ich jederzeit per E-Mail widerrufen. Mehr dazu in der <a href="datenschutz/">Datenschutzerklärung</a>.*</span></label>
 <button class="btn" type="submit" id="formBtn" style="align-self:flex-start">Anfrage senden</button>
 <p id="formMsg" class="small" style="display:none;background:var(--chip);padding:12px 14px;border-radius:12px">Danke für deine Anfrage! Ich melde mich innerhalb von zwei Werktagen bei dir.</p>
 </form>
@@ -384,11 +388,13 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('sh
 renderCart();
 // form
 function preset(w){const c=w==='coaching';if(c)w='privat';const i=document.querySelector(`input[value="${w}"]`);if(!i)return;i.checked=true;seg();$('#interest').selectedIndex=w==='firma'?0:(c?2:1)}
-function seg(){$('#segF').classList.toggle('on',$('#segF input').checked);$('#segP').classList.toggle('on',$('#segP input').checked)}
-document.querySelectorAll('.seg input').forEach(i=>i.addEventListener('change',seg));
+function seg(){$('#segF').classList.toggle('on',$('#segF input').checked);$('#segP').classList.toggle('on',$('#segP input').checked);const g=$('#goal');if(g){const p=$('#segP input').checked;g.classList.toggle('show',p);if(!p)g.querySelectorAll('input').forEach(i=>i.checked=false);chips()}}
+function chips(){document.querySelectorAll('#goal .chips label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))}
+document.querySelectorAll('#goal input').forEach(i=>i.addEventListener('change',chips));
+document.querySelectorAll('.seg input').forEach(i=>i.addEventListener('change',()=>{const x=$('#interest');if(i.value==='privat'&&x.selectedIndex===0)x.selectedIndex=1;if(i.value==='firma'&&(x.selectedIndex===1||x.selectedIndex===2))x.selectedIndex=0;seg()}));
 $('#form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=$('#formBtn');b.disabled=true;b.textContent='Wird gesendet …';
 try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;
-$('#formMsg').style.display='block';f.reset();seg();b.textContent='Gesendet ✓'}
+b.textContent='Gesendet ✓';location.href='danke-anfrage/'}
 catch(_){const m=$('#formMsg');m.innerHTML='Das hat leider nicht geklappt. Schreib mir bitte direkt an <a href="mailto:info@prinz-healthcoach.com">info@prinz-healthcoach.com</a>.';m.style.display='block';b.disabled=false;b.textContent='Anfrage senden'}});
 function alertAgb(){document.getElementById('agbMsg').style.display='block'}
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const c=b.dataset.code;const done=()=>{const t=b.textContent;b.textContent='Kopiert ✓';setTimeout(()=>b.textContent=t,1600)};
